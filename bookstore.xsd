@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema attributeFormDefault="unqualified"
+           elementFormDefault="qualified"
+           xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+	<!-- Elemento principal -->
+	<xs:element name="bookstore">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="book" type="bookType" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+
+	<!-- Tipo complexo para o elemento 'book' -->
+	<xs:complexType name="bookType">
+		<xs:sequence>
+			<xs:element name="title" type="xs:string"/>
+			<xs:element name="author" type="xs:string"/>
+			<xs:element name="year" type="yearType"/>
+			<xs:element name="price" type="xs:decimal"/>
+			<xs:element name="rate" type="rateType" minOccurs="0"/>
+			<xs:element name="bookformat" type="bookformatType" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="category" type="categoryType" use="required"/>
+		<xs:attribute name="isbn" type="xs:string" use="optional"/>
+	</xs:complexType>
+
+	<!-- categoryType com valores fixos -->
+	<xs:simpleType name="categoryType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="WEB"/>
+			<xs:enumeration value="CHILDREN"/>
+			<xs:enumeration value="SCIENCE"/>
+			<xs:enumeration value="ROMANCE"/>
+			<!-- Pode adicionar mais categorias aqui -->
+		</xs:restriction>
+	</xs:simpleType>
+
+	<!-- rateType com valores de 1 a 5 -->
+	<xs:simpleType name="rateType">
+		<xs:restriction base="xs:unsignedByte">
+			<xs:minInclusive value="1"/>
+			<xs:maxInclusive value="5"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<!-- yearType com exatamente 4 dígitos -->
+	<xs:simpleType name="yearType">
+		<xs:restriction base="xs:string">
+			<xs:pattern value="\d{4}"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<!-- bookformatType com valores específicos -->
+	<xs:simpleType name="bookformatType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="paperback"/>
+			<xs:enumeration value="electronic book text"/>
+			<xs:enumeration value="hardback"/>
+			<xs:enumeration value="ebook"/>
+			<xs:enumeration value="loose-leaf"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+</xs:schema>
